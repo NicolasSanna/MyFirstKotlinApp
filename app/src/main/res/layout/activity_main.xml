@@ -1,20 +1,47 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<!-- Déclaration XML standard : version et encodage UTF-8 -->
+
+<!-- Conteneur principal : ConstraintLayout permet de positionner les éléments avec des contraintes (relations entre éléments) -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#E0E0E0"
     tools:context=".MainActivity">
+
+    <!-- Élément d'affichage de texte (équivalent d'un label) -->
+    <!-- ID unique pour manipuler ce TextView depuis le code -->
+    <!-- wrap_content : la taille s'adapte au contenu -->
+    <!-- padding : espacement interne de 16dp sur tous les côtés -->
+    <!-- Les 4 contraintes (Top, Bottom, Start, End) centrent le TextView verticalement ET horizontalement -->
     <TextView
         android:id="@+id/mon_textview"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Hello Nicolas!"
+        android:padding="16dp"
+        android:textColor="#000000"
+        android:textSize="20sp"
+        android:background="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-  </androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Élément bouton cliquable -->
+    <!-- layout_marginTop : marge de 24dp entre le TextView et le bouton -->
+    <!-- layout_constraintTop_toBottomOf : positionne le bouton sous le TextView -->
+    <!-- Les contraintes Start et End centrent le bouton horizontalement -->
+    <Button
+        android:id="@+id/mon_bouton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Clique-moi !"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/mon_textview"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
